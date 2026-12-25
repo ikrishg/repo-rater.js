@@ -1,24 +1,40 @@
 {
   "name": "repo-rater.js",
   "version": "1.2.1",
-  "description": "Sunset: unmaintained TypeScript client for the discontinued RepoRater API",
+  "description": "TypeScript client for the RepoRater API. RepoRater is discontinued, so this package no longer works.",
+  "keywords": [
+    "repo-rater",
+    "eddiehub",
+    "api-wrapper",
+    "typescript"
+  ],
+  "homepage": "https://github.com/ikrishg/repo-rater.js#readme",
+  "bugs": {
+    "url": "https://github.com/ikrishg/repo-rater.js/issues"
+  },
   "main": "dist/index.js",
   "types": "types/index.d.ts",
+  "files": [
+    "dist",
+    "types"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ikrishg/repo-rater.js.git"
   },
   "author": "Krish Gupta <xkrishguptaa@gmail.com>",
-  "license": "GNU-GPLv3",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc",
-    "lint": "echo \"No linting configured\"",
+    "lint": "tsc --noEmit",
     "test": "echo \"No tests configured\"",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@types/node": "22.8.6",
-    "tsc": "2.0.4",
     "typescript": "5.6.3"
   }
 }
