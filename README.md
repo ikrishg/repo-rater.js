@@ -10,14 +10,16 @@
 
 A thin wrapper around `fetch` with types for each RepoRater endpoint: `popular`, `leaderboard`, `repos`, `stats` and `activity`. It was written for the [RepoRater Discord bot](https://github.com/ikrishg/bot-repo-rater) and is also on npm as [`repo-rater.js`](https://www.npmjs.com/package/repo-rater.js) (last version 1.2.1).
 
-```ts
+```js
 const { default: repoRater } = require("repo-rater.js");
 
-const popular = await repoRater("GET /popular", undefined, undefined);
-const repos = await repoRater("GET /repos", { keyword: "bot", sort: "stars" }, undefined);
+async function main() {
+  const popular = await repoRater("GET /popular", undefined, undefined);
+  const repos = await repoRater("GET /repos", { keyword: "bot", sort: "stars" }, undefined);
+}
 ```
 
-That is CommonJS, inside an async function. `import repoRater from "repo-rater.js"` works in TypeScript and bundlers, but in a native Node ES module it gives you the whole exports object, so call `repoRater.default(...)` there.
+That is CommonJS. `import repoRater from "repo-rater.js"` works in TypeScript and bundlers, but in a native Node ES module it gives you the whole exports object, so call `repoRater.default(...)` there.
 
 The fourth argument takes `fetch` options plus an optional `apiUrl`, in case you want to point the client at a self-hosted RepoRater instance.
 
