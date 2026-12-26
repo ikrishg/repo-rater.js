@@ -1,39 +1,48 @@
-> **Archival note.** RepoRater has been discontinued and this package is no longer maintained. The documentation below is preserved for historical reference.
-
 <div align="center">
-<img height="150" width="150" src="https://github.com/EddieHubCommunity/RepoRater/raw/ee5f3e61ec1bd7676f02af93d4f3d0e3e3122c57/public/reporater-logo.png" />
+<img height="150" width="150" src="https://github.com/EddieHubCommunity/RepoRater/raw/ee5f3e61ec1bd7676f02af93d4f3d0e3e3122c57/public/reporater-logo.png" alt="RepoRater logo" />
 <h1>repo-rater.js</h1>
-<p>API Wrapper to interact with the RepoRater API 🪅</p>
+<p>A typed JavaScript/TypeScript client for the RepoRater API.</p>
 </div>
 
-## 🌟 Features
+> **Status: archived, does not work.** [RepoRater](https://github.com/EddieHubCommunity/RepoRater) by EddieHub was shut down and its upstream repository is archived. This client called `https://repo-rater.eddiehub.io/api`, and that host did not resolve when last checked (December 2026). Every request now fails. The code is kept for reference only. Nothing here is maintained.
 
-- All the endpoints from [RepoRater](https://github.com/EddieHubCommunity/RepoRater) are available.
-- Completely Typesafe.
-- Easy to use.
+## What it was
 
-## 🛠️ Technologies Used
+A thin wrapper around `fetch` with types for each RepoRater endpoint: `popular`, `leaderboard`, `repos`, `stats` and `activity`. It was written for the [RepoRater Discord bot](https://github.com/ikrishg/bot-repo-rater) and is also on npm as [`repo-rater.js`](https://www.npmjs.com/package/repo-rater.js) (last version 1.2.1).
 
-- **Typescript**: [typescript](https://www.typescriptlang.org/)
-- **Rating System**: [EddieHubCommunity/RepoRater](https://github.com/EddieHubCommunity/RepoRater)
+```js
+const { default: repoRater } = require("repo-rater.js");
 
-## 🔥 Usage
+async function main() {
+  const popular = await repoRater("GET /popular", undefined, undefined);
+  const repos = await repoRater("GET /repos", { keyword: "bot", sort: "stars" }, undefined);
+}
 
-### 🚀 Production
+main();
+```
 
-- Install the package using `yarn add repo-rater.js`
-- Use it however you see fit.
+That is CommonJS. `import repoRater from "repo-rater.js"` works in TypeScript and bundlers, but in a native Node ES module it gives you the whole exports object, so call `repoRater.default(...)` there.
 
-![](https://github.com/ikrishg/repo-rater.js/raw/main/assets/editor.png)
+The fourth argument takes `fetch` options plus an optional `apiUrl`, in case you want to point the client at a self-hosted RepoRater instance.
 
-### 🛠️ Development
+## What it depended on that is gone
 
-- Clone the repository
-- Install dependencies using `yarn`
-- Do the necessary changes
-- `yarn build` to build the project
-- Test it however you see fit.
+- The hosted RepoRater API (`repo-rater.eddiehub.io`). There is no replacement, so there is nothing to point the client at unless you run [RepoRater](https://github.com/EddieHubCommunity/RepoRater) yourself.
+- The npm registry now shows a deprecation notice on the package ("Package no longer supported"). It was already there when I checked.
 
-## 📝 License
+## Development
 
-This project is licensed under the GNU GPL v3 License. See the [LICENSE](LICENSE) file for more information.
+```sh
+yarn          # install
+yarn build    # compile to dist/ and types/
+yarn lint     # type-check only; there are no tests
+```
+
+## Related
+
+- [bot-repo-rater](https://github.com/ikrishg/bot-repo-rater) uses this package.
+- [action-repo-rater](https://github.com/ikrishg/action-repo-rater) is a GitHub Action from the same project (it does not use this package).
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE).

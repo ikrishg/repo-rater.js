@@ -53,13 +53,18 @@ interface FetchOptions extends RequestInit {
   apiUrl?: string;
 }
 
+// RepoRater has been shut down; this host no longer resolves.
+const DEFAULT_API_URL = "https://repo-rater.eddiehub.io/api";
+
 async function repoRater<E extends ApiEndpoint, M extends ApiMethod>(
   endpoint: `${M} /${E}`,
   params: ApiEndpoints[E][M]["params"],
   options: ApiEndpoints[E][M]["options"],
-  fetchOptions: FetchOptions = { apiUrl: "https://repo-rater.eddiehub.io/api" }
+  fetchOptions: FetchOptions = {}
 ): Promise<ApiEndpoints[E][M]["response"]> {
-  const url = new URL(`${fetchOptions.apiUrl}${endpoint.split(" ")[1]}`);
+  // Passing fetch options without an apiUrl used to build the URL "undefined/..."
+  const { apiUrl = DEFAULT_API_URL, ...init } = fetchOptions;
+  const url = new URL(`${apiUrl}${endpoint.split(" ")[1]}`);
 
   const searchParams = params as {
     [key: string]: string;
@@ -79,7 +84,7 @@ async function repoRater<E extends ApiEndpoint, M extends ApiMethod>(
     headers: {
       "Content-Type": "application/json",
     },
-    ...fetchOptions,
+    ...init,
   }).then(async (res) => await res.json());
 }
 
