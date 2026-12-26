@@ -17,6 +17,8 @@ async function main() {
   const popular = await repoRater("GET /popular", undefined, undefined);
   const repos = await repoRater("GET /repos", { keyword: "bot", sort: "stars" }, undefined);
 }
+
+main();
 ```
 
 That is CommonJS. `import repoRater from "repo-rater.js"` works in TypeScript and bundlers, but in a native Node ES module it gives you the whole exports object, so call `repoRater.default(...)` there.
