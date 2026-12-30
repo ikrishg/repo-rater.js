@@ -7,12 +7,10 @@ on:
   pull_request:
 
 permissions:
-  contents: write
-  packages: write
-  pull-requests: write
+  contents: read
 
 env:
-  NODE_VERSION: v21
+  NODE_VERSION: 22
   PKG_NAME: repo-rater.js
 
 jobs:
