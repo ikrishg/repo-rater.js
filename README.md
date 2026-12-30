@@ -28,7 +28,7 @@ The fourth argument takes `fetch` options plus an optional `apiUrl`, in case you
 ## What it depended on that is gone
 
 - The hosted RepoRater API (`repo-rater.eddiehub.io`). There is no replacement, so there is nothing to point the client at unless you run [RepoRater](https://github.com/EddieHubCommunity/RepoRater) yourself.
-- The npm registry now shows a deprecation notice on the package ("Package no longer supported"). It was already there when I checked.
+- The npm registry now shows a deprecation notice on the package ("Package no longer supported").
 
 ## Development
 
